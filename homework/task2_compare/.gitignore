@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.cache/
+
+# Track final results despite the repository-level outputs/ ignore rule.
+!outputs/
+!outputs/**

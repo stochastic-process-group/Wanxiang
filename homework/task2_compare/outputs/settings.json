@@ -1,0 +1,118 @@
+{
+  "methods": [
+    "SeasonalNaive",
+    "AutoRidge",
+    "NWPSVR"
+  ],
+  "experiment": {
+    "h": 96,
+    "step": 96,
+    "context": 672,
+    "season_length": 96,
+    "num_samples": 3,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "seed": 42,
+    "svr_max_train_points": 2688
+  },
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "inner_n_windows": 91,
+  "selected_model": "NWPSVR",
+  "selected_parameters": {
+    "SeasonalNaive": {
+      "name": "SeasonalNaive",
+      "params": {
+        "season_length": 96
+      },
+      "per_series_params": {}
+    },
+    "AutoRidge": {
+      "model_params": {
+        "fit_intercept": false,
+        "alpha": 4.562047171833269
+      },
+      "mlf_init_params": {
+        "lags": [
+          96
+        ],
+        "target_transforms": [
+          "<mlforecast.target_transforms.Differences object at 0x0000021DFF5A9450>",
+          "<mlforecast.target_transforms.LocalStandardScaler object at 0x0000021DFF5A8040>"
+        ],
+        "lag_transforms": null,
+        "date_features": null,
+        "num_threads": 1
+      },
+      "mlf_fit_params": {}
+    },
+    "NWPSVR": {
+      "params": {
+        "C": 1.0,
+        "gamma": 0.1,
+        "epsilon": 0.05,
+        "kernel": "rbf"
+      },
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "epsilon": 0.05,
+          "kernel": "rbf"
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.1,
+          "epsilon": 0.05,
+          "kernel": "rbf"
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "epsilon": 0.05,
+          "kernel": "rbf"
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.1,
+          "epsilon": 0.05,
+          "kernel": "rbf"
+        },
+        {
+          "C": 100.0,
+          "gamma": "scale",
+          "epsilon": 0.05,
+          "kernel": "rbf"
+        },
+        {
+          "C": 100.0,
+          "gamma": 0.1,
+          "epsilon": 0.05,
+          "kernel": "rbf"
+        }
+      ],
+      "max_train_points_per_series": 2688,
+      "nwp_columns": [
+        "nwp_globalirrad",
+        "nwp_directirrad",
+        "nwp_temperature",
+        "nwp_humidity"
+      ],
+      "time_features": [
+        "clock_sin",
+        "clock_cos"
+      ],
+      "feature_scaling": "train-fitted StandardScaler",
+      "target_scaling": "train-fitted StandardScaler"
+    }
+  },
+  "inner_cv_mae": {
+    "AutoRidge": 0.21366987683227465,
+    "NWPSVR": 0.1858995757591444
+  }
+}
